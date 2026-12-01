@@ -64,7 +64,7 @@
     <section id="services" class="page">
       <div class="shead">
         <div>
-          <div class="kicker">{{ $t('work.kicker') }}</div>
+          <div class="kicker">01</div>
           <h2>{{ $t('work.title') }}</h2>
         </div>
       </div>
@@ -92,7 +92,7 @@
     <section id="about" class="page">
       <div class="shead">
         <div>
-          <div class="kicker">{{ $t('about.kicker') }}</div>
+          <div class="kicker">02</div>
           <h2>{{ $t('about.title') }}</h2>
         </div>
       </div>
@@ -131,7 +131,7 @@
     <section id="stack" class="page">
       <div class="shead">
         <div>
-          <div class="kicker">{{ $t('stack.kicker') }}</div>
+          <div class="kicker">03</div>
           <h2>{{ $t('stack.title') }}</h2>
         </div>
       </div>
@@ -152,7 +152,7 @@
     <section id="projects" class="page">
       <div class="shead">
         <div>
-          <div class="kicker">{{ $t('projects.kicker') }}</div>
+          <div class="kicker">04</div>
           <h2>{{ $t('projects.title') }}</h2>
         </div>
       </div>
@@ -185,7 +185,7 @@
     <section id="experience" class="page">
       <div class="shead">
         <div>
-          <div class="kicker">{{ $t('path.kicker') }}</div>
+          <div class="kicker">05</div>
           <h2>{{ $t('path.title') }}</h2>
         </div>
       </div>
@@ -234,7 +234,7 @@
     <section id="contact" class="page">
       <div class="contact-card" v-motion :initial="{ opacity: 0, y: 20 }"
         :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 500 } }">
-        <span class="kicker">{{ $t('contact.kicker') }}</span>
+        <span class="kicker">06</span>
         <h2>{{ $t('contact.title') }}</h2>
         <p>{{ $t('contact.subtitle') }}</p>
         <div class="clist">
@@ -291,10 +291,10 @@ const workItems = [
   {
     icon: LayoutDashboard,
     span: 'c2',
-    title: { en: 'Frontend engineering', hu: 'Frontend fejlesztés' },
+    title: { en: 'Frontend engineering', hu: 'Frontend' },
     desc: {
       en: 'Component-driven interfaces in Vue 3 and React, styled with Tailwind. Accessible, responsive, and quick on real devices.',
-      hu: 'Komponens-alapú felületek Vue 3-ban és React-ben, Tailwind stílussal. Akadálymentes, reszponzív és gyors valós eszközökön.',
+      hu: 'Komponensalapú felületek Vue 3-ban és Reactben, Tailwind CSS-sel. Akadálymentes, reszponzív, és valódi eszközökön is gyors.',
     },
   },
   {
@@ -302,8 +302,8 @@ const workItems = [
     span: 'c2',
     title: { en: 'Backend & APIs', hu: 'Backend és API-k' },
     desc: {
-      en: 'PHP and Node services — REST endpoints, MySQL data modelling, auth flows and the glue that keeps a product running.',
-      hu: 'PHP és Node szolgáltatások — REST végpontok, MySQL adatmodellezés, auth folyamatok és minden, ami egyben tartja a terméket.',
+      en: 'PHP and Node services: REST endpoints, MySQL data modelling, auth flows and the glue that keeps a product running.',
+      hu: 'PHP- és Node.js-szolgáltatások: REST-végpontok, MySQL-adatmodellezés, hitelesítési folyamatok és minden, ami egyben tartja a terméket.',
     },
   },
   {
@@ -312,7 +312,7 @@ const workItems = [
     title: { en: 'WordPress & WooCommerce', hu: 'WordPress és WooCommerce' },
     desc: {
       en: 'Custom themes and webshops built from design files.',
-      hu: 'Egyedi témák és webshopok, design fájlokból megépítve.',
+      hu: 'Egyedi témák és webshopok, dizájntervek alapján megvalósítva.',
     },
   },
   {
@@ -321,7 +321,7 @@ const workItems = [
     title: { en: 'Performance', hu: 'Teljesítmény' },
     desc: {
       en: 'Bundle trimming, lazy loading, and fewer round trips.',
-      hu: 'Kisebb bundle, lusta betöltés, kevesebb felesleges kérés.',
+      hu: 'Kisebb bundle-méret, lazy loading, kevesebb felesleges kérés.',
     },
   },
 ]
@@ -358,101 +358,91 @@ const floatIcons = [
 /* ── projects ── */
 const projects = [
   {
-    title: { en: 'Note Management App', hu: 'Jegyzetkezelő alkalmazás' },
+    title: { en: 'Quillnote', hu: 'Quillnote' },
     description: {
-      en: 'Create, edit, and delete notes with a clean user-friendly interface.',
-      hu: 'Jegyzetek létrehozása, szerkesztése és törlése letisztult felületen.',
+      en: 'Medium-style blogging platform built on Laravel 12. Drafts and scheduled posts return 404 instead of 403 to anyone but the author, so unpublished posts don\'t reveal that they exist, and shared query scopes enforce the "published only" rule everywhere, search included. Lazy loading is blocked outside production to catch N+1 queries early. Ships as a multi-stage Docker build running FrankenPHP on Render.',
+      hu: 'Medium-szerű blogplatform Laravel 12-vel. A jogosultságkezelés a piszkozatokra és az időzített bejegyzésekre a szerzőn kívül mindenkinek 403 helyett 404-es választ ad, így a nem publikus posztok létezése sem derül ki, a „csak publikált” szabályt pedig, a keresést is beleértve, közös query scope-ok érvényesítik. Éles környezeten kívül a lazy loading tiltva van, így az N+1 lekérdezési hibák fejlesztés közben azonnal kiderülnek. Többlépcsős Docker-buildből készül, és FrankenPHP-vel fut a Renderen.',
     },
-    tech: ['React.js', 'JavaScript', 'Vercel'],
-    demoLink: 'https://keeperapp-beta.vercel.app/',
-    codeLink: 'https://github.com/Laloka2000/keeperapp',
+    tech: ['Laravel 12', 'PHP 8.4', 'Alpine.js', 'Docker', 'Render'],
+    demoLink: 'https://quillnote-p5u7.onrender.com',
+    codeLink: 'https://github.com/Laloka2000/quillnote',
   },
   {
-    title: { en: 'User Configuration Manager', hu: 'Felhasználói konfiguráció kezelő' },
+    title: { en: 'Tech Stock Watcher', hu: 'Tech Stock Watcher' },
     description: {
-      en: 'A lightweight Python utility designed to manage application settings using a dictionary-based storage.',
-      hu: 'Egy könnyű Python segédprogram alkalmazásbeállítások kezelésére szótár-alapú tárhely használatával.',
+      en: 'Stock watchlist PWA. Next.js route handlers proxy Finnhub and Yahoo Finance through an in-memory TTL cache, so API keys never reach the browser and repeated requests don\'t burn the free-tier rate limit. Watchlists live in Supabase Postgres behind row-level security, a database trigger caps each list at 20 tickers, and a guest\'s local list is imported into their account on first login.',
+      hu: 'Részvényfigyelő PWA. A Finnhub- és Yahoo Finance-kérések szerveroldali Next.js route handlereken és egy memóriában tárolt TTL-cache-en keresztül futnak, így az API-kulcsok nem jutnak el a böngészőig, az ismételt kérések pedig nem merítik ki az ingyenes csomag limitjét. A figyelőlisták Supabase Postgresben, sorszintű jogosultságkezelés (RLS) mögött tárolódnak, egy trigger már adatbázisszinten legfeljebb 20 tickerre korlátozza őket, a vendégként összeállított lista pedig az első bejelentkezéskor átkerül a fiókba.',
     },
-    tech: ['Python'],
-    demoLink: null,
-    codeLink: 'https://github.com/Laloka2000/user-configuration-manager',
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
+    demoLink: 'https://tech-stock-watcher.vercel.app/',
+    codeLink: 'https://github.com/Laloka2000/tech-stock-watcher',
   },
   {
-    title: { en: 'Your little library', hu: 'A kis könyvtárad' },
+    title: { en: 'Tech News Telegram Bot', hu: 'Telegram-hírbot' },
     description: {
-      en: 'A personal book collection manager with an easy-to-use interface — add, edit and delete books, with login and cover display.',
-      hu: 'Személyes könyvgyűjtemény kezelő könnyen használható felülettel — könyvek hozzáadása, szerkesztése, törlése, bejelentkezéssel és borítómegjelenítéssel.',
+      en: 'Weekly tech digest delivered to Telegram. A GitHub Actions cron job reads six RSS feeds, skips anything already sent using a SQLite table, and posts the new articles as one formatted message. The runner is stateless, so the workflow commits the updated database back to the repo after each run. No server to keep alive.',
+      hu: 'Heti technológiai hírösszefoglaló Telegramon. Egy ütemezett GitHub Actions-workflow hat RSS-feedet olvas be, egy SQLite-tábla alapján kihagyja a már elküldött cikkeket, az újakat pedig egyetlen formázott üzenetben küldi el. A runner állapotmentes, ezért a workflow minden futás után visszacommitolja a frissített adatbázist a repóba, így nincs szükség folyamatosan futó szerverre.',
     },
-    tech: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
-    demoLink: 'https://litte-library.great-site.net',
-    codeLink: 'https://github.com/Laloka2000/your-little-library',
-  },
-  {
-    title: { en: 'Tech News Telegram Bot', hu: 'Technológiai hírek Telegram bot' },
-    description: {
-      en: 'Delivers the latest IT articles from RSS feeds directly via Telegram.',
-      hu: 'RSS feedekből olvassa ki a legújabb IT cikkeket és küldi el Telegramon.',
-    },
-    tech: ['Node.js', 'SQLite', 'Railway'],
+    tech: ['Node.js', 'SQLite', 'GitHub Actions', 'Telegram Bot API'],
     demoLink: null,
     codeLink: 'https://github.com/Laloka2000/tech-news-bot',
   },
   {
-    title: { en: 'Tech Stock Watcher', hu: 'Technológiai részvény figyelő' },
+    title: { en: 'Weather App', hu: 'Időjárás-alkalmazás' },
     description: {
-      en: 'A real-time tech stock watchlist built with Next.js 14, Tailwind CSS, and two free-tier APIs. Installable as a PWA.',
-      hu: 'Valós idejű tech részvényfigyelő lista Next.js 14-gyel, Tailwind CSS-sel és 2 ingyenes API-val, PWA-ként telepíthető.',
+      en: 'Weather PWA in Vue 3. City suggestions come from the Open-Meteo geocoding API into an accessible, keyboard-friendly combobox; lookups are debounced and stale requests are cancelled with AbortController. OpenWeather\'s 3-hourly forecast is grouped into five days in the city\'s own timezone. A Workbox service worker caches the app and its weather icons, and when the network drops, the last saved weather is shown with the time it was saved.',
+      hu: 'Időjárás-előrejelző PWA Vue 3-mal. A városjavaslatok az Open-Meteo geokódoló API-jából érkeznek egy akadálymentes, billentyűzettel is kezelhető keresőmezőbe; a lekérdezés debounce-olt, az elavult kéréseket pedig AbortController szakítja meg. Az OpenWeather háromórás előrejelzését az alkalmazás a város saját időzónája szerint öt napra bontja. A Workbox service worker gyorsítótárazza az alkalmazás fájljait és az időjárás ikonjait, hálózat nélkül pedig az utoljára mentett adatok jelennek meg, a mentés időpontjával.',
     },
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
-    demoLink: 'https://tech-stock-watcher.vercel.app/',
-    codeLink: 'https://github.com/Laloka2000/tech-stock-watcher',
+    tech: ['Vue 3', 'JavaScript', 'OpenWeather API', 'Workbox', 'Vercel'],
+    demoLink: 'https://weather-app-five-rho-41.vercel.app/',
+    codeLink: 'https://github.com/Laloka2000/weather-app',
   },
 ]
 
 /* ── experience & education ── */
 const work = [
   {
-    period: '2026 – 2026',
-    company: { en: 'AppSolution LLC', hu: 'AppSolution Kft' },
-    title: { en: 'Backend / Fullstack Developer', hu: 'Backend / fullstack fejlesztő' },
+    period: '2026',
+    company: { en: 'AppSolution LLC', hu: 'AppSolution Kft.' },
+    title: { en: 'Backend / Full-stack Developer', hu: 'Backend- és full-stack fejlesztő' },
     points: [
-      { en: 'Developing REST APIs for mobile applications in PHP', hu: 'REST API-k fejlesztése mobil applikációkhoz PHP-ban' },
-      { en: 'Building administration and landing page interfaces', hu: 'Adminisztrációs és landing felületek fejlesztése' },
-      { en: 'Managing and creating MySQL databases', hu: 'MySQL adatbázisok kezelése és létrehozása' },
+      { en: 'Developing REST APIs for mobile applications in PHP', hu: 'REST API-k fejlesztése PHP-ban mobilalkalmazásokhoz' },
+      { en: 'Building admin panels and landing pages', hu: 'Adminfelületek és landing page-ek fejlesztése' },
+      { en: 'Creating and managing MySQL databases', hu: 'MySQL-adatbázisok létrehozása és kezelése' },
     ],
   },
   {
     period: '2024 – 2025',
-    company: { en: 'ITZen LLC', hu: 'ITZen Kft' },
+    company: { en: 'ITZen LLC', hu: 'ITZen Kft.' },
     title: { en: 'Software Developer', hu: 'Szoftverfejlesztő' },
     points: [
-      { en: 'Laravel + Vue.js web application development', hu: 'Laravel + Vue.js webalkalmazások fejlesztése' },
-      { en: 'Collaborated with developers on business requirements', hu: 'Együttműködés fejlesztőkkel az üzleti követelmények alapján' },
-      { en: 'Maintained existing applications, added new features', hu: 'Meglévő alkalmazások karbantartása, új funkciók fejlesztése' },
-      { en: 'Built WordPress & WooCommerce websites and webshops', hu: 'WordPress és WooCommerce weboldalak, webshopok készítése' },
+      { en: 'Built web applications with Laravel and Vue.js', hu: 'Webalkalmazások fejlesztése Laravellel és Vue.js-sel' },
+      { en: 'Turned business requirements into features together with the dev team', hu: 'Üzleti követelmények megvalósítása a fejlesztőcsapattal együttműködve' },
+      { en: 'Maintained existing applications and added new features', hu: 'Meglévő alkalmazások karbantartása, új funkciók fejlesztése' },
+      { en: 'Built WordPress and WooCommerce websites and webshops', hu: 'WordPress- és WooCommerce-alapú weboldalak, webshopok készítése' },
     ],
   },
 ]
 
 const education = [
   {
-    period: '2026 - ',
+    period: '2026 –',
     institution: { en: 'University of Szeged', hu: 'Szegedi Tudományegyetem' },
-    title: { en: 'Computer Science', hu: 'Programtervező Informatikus' },
+    title: { en: 'Computer Science BSc', hu: 'Programtervező informatikus BSc' },
     points: [
-      { en: 'Bachelor degree', hu: 'Alapképzés (diploma)' },
-      { en: 'Algorithms, databases, software dev methodologies', hu: 'Algoritmusok, adatbázisok, szoftverfejlesztési módszertanok' },
-      { en: 'Multiple team projects, practical problem-solving', hu: 'Csapatprojektek, problémamegoldás gyakorlatban' },
+      { en: 'Bachelor\'s degree, in progress', hu: 'Alapképzés, folyamatban' },
+      { en: 'Theoretical foundations: algorithms, data structures, theory of computation', hu: 'Elméleti alapok: algoritmusok, adatszerkezetek, számításelmélet' },
+      { en: 'Software engineering methodologies and system design', hu: 'Szoftvertechnológia, fejlesztési módszertanok és rendszertervezés' },
     ],
   },
   {
     period: '2021 – 2024',
     institution: { en: 'John von Neumann University', hu: 'Neumann János Egyetem' },
-    title: { en: 'Software Information Technology', hu: 'Programtervező informatikus (Foszk)' },
+    title: { en: 'Computer Science, associate degree', hu: 'Programtervező informatikus (FOSZK)' },
     points: [
-      { en: 'Associate degree', hu: 'Felsőfokú szakképzés' },
-      { en: 'Algorithms, databases, software dev methodologies', hu: 'Algoritmusok, adatbázisok, szoftverfejlesztési módszertanok' },
-      { en: 'Multiple team projects, practical problem-solving', hu: 'Csapatprojektek, problémamegoldás gyakorlatban' },
+      { en: 'Higher vocational programme with a practical focus', hu: 'Felsőfokú szakképzés, gyakorlati fókusszal' },
+      { en: 'Hands-on web development, relational databases and SQL', hu: 'Webfejlesztés, relációs adatbázisok és SQL a gyakorlatban' },
+      { en: 'Team projects and a final project', hu: 'Csapatprojektek és záródolgozat' },
     ],
   },
 ]
@@ -462,7 +452,6 @@ const contactLinks = [
   { label: 'EMAIL', value: 'lelovicslaszlo10@gmail.com', href: 'mailto:lelovicslaszlo10@gmail.com', external: false, icon: Mail },
   { label: 'GITHUB', value: 'github.com/Laloka2000', href: 'https://github.com/Laloka2000', external: true, icon: Github },
   { label: 'LINKEDIN', value: 'linkedin.com/in/laszlo-lelovics', href: 'https://www.linkedin.com/in/l%C3%A1szl%C3%B3-lelovics-987046274/', external: true, icon: Linkedin },
-  { label: 'BEACONS', value: 'beacons.ai/laszlolelovics', href: 'https://beacons.ai/laszlolelovics', external: true, icon: ArrowUpRight },
 ]
 </script>
 
@@ -495,7 +484,7 @@ const contactLinks = [
   width: 760px;
   height: 760px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 255, 136, 0.1), transparent 66%);
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.045), transparent 62%);
   pointer-events: none;
 }
 

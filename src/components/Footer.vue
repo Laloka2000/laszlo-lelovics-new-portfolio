@@ -19,12 +19,10 @@
                 <a href="https://www.linkedin.com/in/l%C3%A1szl%C3%B3-lelovics-987046274/" target="_blank"
                     rel="noopener noreferrer" class="social-link">LinkedIn ↗</a>
                 <a href="mailto:lelovicslaszlo10@gmail.com" class="social-link">Email ↗</a>
-                <a href="https://beacons.ai/laszlolelovics" target="_blank" 
-                    rel="noopener noreferrer" class="social-link">Beacons ↗</a>
             </div>
             <div class="footer-bottom">
                 <span class="copy">
-                    <span class="sigil">$</span> echo "© {{ currentYear }} Lelovics László"
+                    © {{ currentYear }} Lelovics László
                 </span>
                 <button type="button" class="cookie-btn" @click="openSettings">
                     <span class="sigil">// </span>{{ $t('footer.cookieSettings') }}
@@ -98,9 +96,12 @@ const currentYear = new Date().getFullYear()
 }
 
 @keyframes pulse {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 1;
     }
+
     50% {
         opacity: 0.5;
     }
@@ -177,27 +178,36 @@ const currentYear = new Date().getFullYear()
     .footer {
         padding: 32px 20px 24px;
     }
+
     .footer-inner {
         gap: 28px 48px;
     }
+
     .footer-left {
         flex-basis: 100%;
     }
+
     .footer-bottom {
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px; 
+        gap: 8px;
     }
 }
 
 @keyframes blink {
-    0% ,100% { opacity: 1 }
-    50% { opacity: 0 }
+
+    0%,
+    100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: 0
+    }
 }
 
 .cursor-blink {
     display: inline-block;
     animation: blink 1s step-end infinite;
 }
-
 </style>
