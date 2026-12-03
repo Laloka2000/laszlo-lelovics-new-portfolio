@@ -5,33 +5,32 @@
       <Transition name="cc-view" mode="out-in">
         <!-- base view -->
         <div v-if="view === 'base'" key="base" class="cc-view">
-          <span class="cc-kicker">$ cat ./cookies.txt</span>
-          <h2 class="cc-title">{{ $t('cookies.title') }}<span class="cursor-blink">_</span></h2>
+          <h2 class="cc-title">{{ $t('cookies.title') }}</h2>
           <p class="cc-body">{{ $t('cookies.body') }}</p>
 
+          <!-- visible labels are the accessible names, so screen readers announce what sighted users see -->
           <div class="cc-actions">
-            <button type="button" class="cc-btn cc-btn-line" :aria-label="$t('cookies.rejectAria')" @click="reject">
-              ./reject.sh
+            <button type="button" class="cc-btn cc-btn-line" @click="reject">
+              {{ $t('cookies.reject') }}
             </button>
-            <button type="button" class="cc-btn cc-btn-solid" :aria-label="$t('cookies.acceptAria')" @click="accept">
-              ./accept.sh
+            <button type="button" class="cc-btn cc-btn-solid" @click="accept">
+              {{ $t('cookies.accept') }}
             </button>
           </div>
 
           <button type="button" class="cc-more" @click="toSettings">
-            <span class="sigil">$ </span>{{ $t('cookies.settings') }}
+            {{ $t('cookies.settings') }}
           </button>
         </div>
 
         <!-- settings view -->
         <div v-else key="settings" class="cc-view">
-          <span class="cc-kicker">$ ./cookies --configure</span>
-          <h2 class="cc-title">{{ $t('cookies.settingsTitle') }}<span class="cursor-blink">_</span></h2>
+          <h2 class="cc-title">{{ $t('cookies.settingsTitle') }}</h2>
 
           <div class="cc-rows">
             <label class="cc-opt locked" for="cc-necessary">
               <input id="cc-necessary" type="checkbox" checked disabled>
-              <span class="cc-box" aria-hidden="true">[✓]</span>
+              <span class="cc-box" aria-hidden="true"><Check :size="12" :stroke-width="3" /></span>
               <span class="cc-opt-name">{{ $t('cookies.necessary.title') }}</span>
               <span class="cc-opt-tag">{{ $t('cookies.necessary.badge') }}</span>
               <span class="cc-opt-desc">{{ $t('cookies.necessary.desc') }}</span>
@@ -39,7 +38,7 @@
 
             <label class="cc-opt" for="cc-analytics">
               <input id="cc-analytics" ref="analyticsInput" v-model="analyticsChecked" type="checkbox">
-              <span class="cc-box" aria-hidden="true">{{ analyticsChecked ? '[✓]' : '[ ]' }}</span>
+              <span class="cc-box" aria-hidden="true"><Check :size="12" :stroke-width="3" /></span>
               <span class="cc-opt-name">{{ $t('cookies.analytics.title') }}</span>
               <span class="cc-opt-tag">{{ $t('cookies.analytics.badge') }}</span>
               <span class="cc-opt-desc">{{ $t('cookies.analytics.desc') }}</span>
@@ -47,17 +46,16 @@
           </div>
 
           <div class="cc-actions">
-            <button type="button" class="cc-btn cc-btn-line" :aria-label="$t('cookies.rejectAllAria')" @click="reject">
-              ./reject-all.sh
+            <button type="button" class="cc-btn cc-btn-line" @click="reject">
+              {{ $t('cookies.rejectAll') }}
             </button>
-            <button type="button" class="cc-btn cc-btn-solid" :aria-label="$t('cookies.saveAria')"
-              @click="save(analyticsChecked)">
-              ./save.sh
+            <button type="button" class="cc-btn cc-btn-solid" @click="save(analyticsChecked)">
+              {{ $t('cookies.save') }}
             </button>
           </div>
 
           <button type="button" class="cc-more" @click="back">
-            <span class="sigil">← </span>{{ $t('cookies.back') }}
+            <span class="sigil" aria-hidden="true">← </span>{{ $t('cookies.back') }}
           </button>
         </div>
       </Transition>
@@ -67,6 +65,7 @@
 
 <script setup>
 import { ref, watch, nextTick } from 'vue'
+import { Check } from 'lucide-vue-next'
 import { useConsent } from '../composables/useConsent.js'
 
 const { consent, isOpen, view, accept, reject, save, close, openSettings, showBase } = useConsent()
@@ -100,6 +99,8 @@ function back() {
 
 <style scoped>
 .cc {
+  /* secondary text: ~9:1 on black (the site-wide muted token is ~4.2:1, too faint at these sizes) */
+  --cc-soft: rgba(232, 255, 232, 0.72);
   position: fixed;
   z-index: 40;
   left: 24px;
@@ -117,27 +118,11 @@ function back() {
     0 0 32px rgba(0, 255, 136, 0.05);
 }
 
-/* faint scanlines, same as the boot screen */
-.cc::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 136, 0.015) 2px, rgba(0, 255, 136, 0.015) 4px);
-}
-
 .cc-view {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
-}
-
-.cc-kicker {
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--color-terminal-accent);
 }
 
 .cc-title {
@@ -148,15 +133,11 @@ function back() {
   color: var(--color-terminal-fg);
 }
 
-.cc-title .cursor-blink {
-  color: var(--color-terminal-accent);
-}
-
 .cc-body {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.65;
-  color: var(--color-terminal-muted);
+  color: var(--cc-soft);
 }
 
 /* both buttons share one size, so rejecting is as easy as accepting */
@@ -204,9 +185,9 @@ function back() {
   background: none;
   border: 0;
   font: inherit;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--color-terminal-muted);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--cc-soft);
   cursor: pointer;
   transition: color 0.2s ease;
 }
@@ -230,8 +211,8 @@ function back() {
   position: relative;
   display: grid;
   grid-template-columns: auto 1fr auto;
-  align-items: baseline;
-  gap: 4px 12px;
+  align-items: center;
+  gap: 6px 12px;
   padding: 12px 0;
   border-bottom: 1px solid var(--color-terminal-border);
   font-size: 13px;
@@ -250,14 +231,33 @@ function back() {
   border-radius: 4px;
 }
 
+/* visual checkbox; the real <input> sits right before it, so :checked drives the look */
 .cc-box {
-  font-weight: 700;
-  white-space: pre;
-  color: var(--color-terminal-accent);
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--color-terminal-accent);
+  border-radius: 5px;
+  color: #000;
+  transition: background-color 0.15s ease;
+}
+
+.cc-box svg {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.cc-opt input:checked + .cc-box {
+  background: var(--color-terminal-accent);
+}
+
+.cc-opt input:checked + .cc-box svg {
+  opacity: 1;
 }
 
 .cc-opt-name {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-terminal-fg);
   transition: color 0.2s ease;
 }
@@ -267,21 +267,25 @@ function back() {
 }
 
 .cc-opt-tag {
-  font-size: 11px;
+  font-size: 11.5px;
   text-align: right;
-  color: var(--color-terminal-muted);
+  color: var(--cc-soft);
 }
 
 .cc-opt-desc {
   grid-column: 2 / 4;
-  font-size: 11.5px;
-  line-height: 1.55;
-  color: var(--color-terminal-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--cc-soft);
 }
 
+/* locked = always on: only the checkbox is dimmed, the text stays readable */
 .cc-opt.locked {
-  opacity: 0.55;
   cursor: not-allowed;
+}
+
+.cc-opt.locked .cc-box {
+  opacity: 0.6;
 }
 
 /* ── transitions ── */

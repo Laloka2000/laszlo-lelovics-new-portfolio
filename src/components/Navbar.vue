@@ -2,9 +2,10 @@
   <Disclosure as="nav" class="sticky top-0 z-20 border-b border-terminal-border bg-terminal-bg/80 backdrop-blur"
     v-slot="{ open, close }">
     <div class="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-5 py-5 sm:px-7">
-      <a href="#top" @click="scrollToHash($event, '#top')" class="text-sm font-bold tracking-[0.05em] text-terminal-accent"
+      <a href="#top" @click="scrollToHash($event, '#top')"
+        class="whitespace-nowrap text-[15px] font-bold tracking-[-0.01em] text-terminal-fg"
         :aria-label="$t('nav.logoAlt')">
-        ~/laszlo<span class="cursor-blink">_</span>
+        <span class="text-terminal-accent">{{ $t('home.firstName') }}</span> {{ $t('home.lastName') }}
       </a>
 
       <div class="flex items-center gap-1">
@@ -113,21 +114,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-.cursor-blink {
-  display: inline-block;
-  animation: blink 1s step-end infinite;
-}
-
 .nav-link.active {
   color: var(--color-terminal-accent);
   background: var(--color-terminal-accent-dim);

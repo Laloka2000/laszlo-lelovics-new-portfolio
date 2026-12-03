@@ -2,7 +2,7 @@
     <footer class="footer">
         <div class="footer-inner">
             <div class="footer-left">
-                <span class="brand">~/laszlo<span class="cursor-blink">_</span></span>
+                <span class="brand"><span class="brand-first">{{ $t('home.firstName') }}</span> {{ $t('home.lastName') }}</span>
                 <span class="status" aria-hidden="true">
                     {{ $t('footer.available') }}
                 </span>
@@ -25,10 +25,10 @@
                     © {{ currentYear }} Lelovics László
                 </span>
                 <button type="button" class="cookie-btn" @click="openSettings">
-                    <span class="sigil">// </span>{{ $t('footer.cookieSettings') }}
+                    {{ $t('footer.cookieSettings') }}
                 </button>
                 <span class="built">
-                    <span class="sigil">// </span>{{ $t('footer.builtWith') }}
+                    {{ $t('footer.builtWith') }}
                 </span>
             </div>
         </div>
@@ -70,10 +70,14 @@ const currentYear = new Date().getFullYear()
 }
 
 .brand {
-    color: var(--color-terminal-accent);
-    font-size: 14px;
+    color: var(--color-terminal-fg);
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: -0.01em;
+}
+
+.brand-first {
+    color: var(--color-terminal-accent);
 }
 
 .status {
@@ -155,10 +159,6 @@ const currentYear = new Date().getFullYear()
     letter-spacing: 0.04em;
 }
 
-.sigil {
-    color: var(--color-terminal-accent);
-}
-
 .cookie-btn {
     padding: 0;
     background: none;
@@ -192,22 +192,5 @@ const currentYear = new Date().getFullYear()
         align-items: flex-start;
         gap: 8px;
     }
-}
-
-@keyframes blink {
-
-    0%,
-    100% {
-        opacity: 1
-    }
-
-    50% {
-        opacity: 0
-    }
-}
-
-.cursor-blink {
-    display: inline-block;
-    animation: blink 1s step-end infinite;
 }
 </style>

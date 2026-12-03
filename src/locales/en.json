@@ -16,7 +16,6 @@
   "home": {
     "firstName": "Laszlo",
     "lastName": "Lelovics",
-    "roleLabel": "role",
     "role": "Software Developer",
     "bioLine1": "I build reliable APIs and data-heavy web apps, from the database schema up to the UI.",
     "bioLine2": "PHP/Laravel and Node.js on the backend, Vue.js and React on the frontend.",
@@ -74,29 +73,29 @@
     "available": "Available for work",
     "builtWith": "Built with Vue 3 + Tailwind",
     "navLabel": "Footer navigation",
-    "cookieSettings": "cookie settings"
+    "cookieSettings": "Cookie settings"
   },
 
   "cookies": {
     "dialogLabel": "Cookie consent",
     "title": "Cookies",
     "settingsTitle": "Cookie settings",
-    "body": "I use Google Analytics to see how the site is visited and what works. It only loads if you agree. You can change your choice any time with the \"cookie settings\" link in the footer.",
-    "acceptAria": "Accept analytics cookies",
-    "rejectAria": "Reject analytics cookies",
-    "rejectAllAria": "Reject all non-essential cookies",
-    "saveAria": "Save settings",
-    "settings": "settings",
-    "back": "back",
+    "body": "I use Google Analytics to see how the site is visited and what works. It only loads if you agree. You can change your choice any time with the \"Cookie settings\" link in the footer.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "rejectAll": "Reject all",
+    "save": "Save settings",
+    "settings": "Settings",
+    "back": "Back",
     "necessary": {
-      "title": "necessary",
-      "badge": "always on",
-      "desc": "language, boot animation, this choice · browser storage"
+      "title": "Necessary",
+      "badge": "Always on",
+      "desc": "Stored in your browser: your language, whether you've seen the loading animation, and this choice."
     },
     "analytics": {
-      "title": "analytics",
+      "title": "Analytics",
       "badge": "Google Analytics 4",
-      "desc": "_ga, _ga_TS53KENSP5 · 2 years · pages visited, device type"
+      "desc": "Shows which pages get visited and on what kind of device. Cookies: _ga, _ga_TS53KENSP5, stored for 2 years."
     }
   },
 

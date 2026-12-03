@@ -28,7 +28,7 @@
 
           <div class="role" v-motion :initial="{ opacity: 0, y: 20 }"
             :enter="{ opacity: 1, y: 0, transition: { duration: 500, delay: 160 } }">
-            <span class="sigil">// </span>{{ $t('home.roleLabel') }}: {{ $t('home.role') }}
+            {{ $t('home.role') }}
           </div>
 
           <div class="bio" v-motion :initial="{ opacity: 0, y: 20 }"
@@ -51,7 +51,6 @@
         <div class="hero-photo" v-motion :initial="{ opacity: 0, y: 24 }"
           :enter="{ opacity: 1, y: 0, transition: { duration: 600, delay: 160 } }">
           <img :src="photo" :alt="$t('home.profileAlt')" />
-          <div class="scan" aria-hidden="true" />
           <div class="badge">
             <span class="label">{{ $t('home.location') }}</span>
             <span class="mono-accent">EN / HU</span>
@@ -64,7 +63,6 @@
     <section id="services" class="page">
       <div class="shead">
         <div>
-          <div class="kicker">01</div>
           <h2>{{ $t('work.title') }}</h2>
         </div>
       </div>
@@ -92,7 +90,6 @@
     <section id="about" class="page">
       <div class="shead">
         <div>
-          <div class="kicker">02</div>
           <h2>{{ $t('about.title') }}</h2>
         </div>
       </div>
@@ -131,7 +128,6 @@
     <section id="stack" class="page">
       <div class="shead">
         <div>
-          <div class="kicker">03</div>
           <h2>{{ $t('stack.title') }}</h2>
         </div>
       </div>
@@ -152,7 +148,6 @@
     <section id="projects" class="page">
       <div class="shead">
         <div>
-          <div class="kicker">04</div>
           <h2>{{ $t('projects.title') }}</h2>
         </div>
       </div>
@@ -185,7 +180,6 @@
     <section id="experience" class="page">
       <div class="shead">
         <div>
-          <div class="kicker">05</div>
           <h2>{{ $t('path.title') }}</h2>
         </div>
       </div>
@@ -234,7 +228,6 @@
     <section id="contact" class="page">
       <div class="contact-card" v-motion :initial="{ opacity: 0, y: 20 }"
         :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 500 } }">
-        <span class="kicker">06</span>
         <h2>{{ $t('contact.title') }}</h2>
         <p>{{ $t('contact.subtitle') }}</p>
         <div class="clist">
@@ -462,10 +455,6 @@ const contactLinks = [
   padding: 96px 28px;
 }
 
-.sigil {
-  color: var(--color-terminal-accent);
-}
-
 /* ── hero ── */
 .hero-wrap {
   position: relative;
@@ -644,14 +633,6 @@ const contactLinks = [
   filter: saturate(0.9) contrast(1.05);
 }
 
-.scan {
-  position: absolute;
-  inset: 0;
-  background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0, 255, 136, 0.03) 3px, rgba(0, 255, 136, 0.03) 6px);
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-
 .badge {
   position: absolute;
   bottom: 14px;
@@ -693,14 +674,6 @@ const contactLinks = [
   border-bottom: 1px solid var(--color-terminal-border);
 }
 
-.kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-terminal-accent);
-  margin-bottom: 8px;
-}
 
 .shead h2 {
   font-size: clamp(28px, 4vw, 42px);
@@ -1073,16 +1046,13 @@ const contactLinks = [
   overflow: hidden;
 }
 
-.contact-card .kicker {
-  display: block;
-}
 
 .contact-card h2 {
   font-size: clamp(30px, 5vw, 48px);
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 1;
-  margin: 14px 0 12px;
+  margin: 0 0 12px;
 }
 
 .contact-card>p {
