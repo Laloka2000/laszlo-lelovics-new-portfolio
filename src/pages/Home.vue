@@ -122,10 +122,10 @@
         </div>
       </div>
 
-      <!-- hovering the box eases the row to a stop; leaving starts it again -->
+      <!-- hovering the box with a mouse eases the row to a stop; leaving starts it again -->
       <div class="card c4" v-motion :initial="{ opacity: 0, y: 20 }"
-        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 450 } }" @mouseenter="setMarqueeSpeed(0)"
-        @mouseleave="setMarqueeSpeed(1)">
+        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 450 } }" @pointerenter="setMarqueeSpeed($event, 0)"
+        @pointerleave="setMarqueeSpeed($event, 1)">
         <div class="label">{{ $t('stack.label') }}</div>
 
         <!-- reduced motion: a plain grid instead of the moving row -->
@@ -332,27 +332,42 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const MARQUEE_SPEED = 40 // px per second
 const marqueeTrack = ref(null)
 let marquee = null
+let marqueeObserver = null
 
 onMounted(() =>
 {
-  if (!marqueeTrack.value) return
-  // the track holds two equal groups, so sliding it by -50% moves exactly one group: a seamless loop
-  const groupWidth = marqueeTrack.value.firstElementChild.offsetWidth
-  marquee = gsap.to(marqueeTrack.value, {
-    xPercent: -50,
-    ease: 'none',
-    duration: groupWidth / MARQUEE_SPEED,
-    repeat: -1,
+  const track = marqueeTrack.value
+  if (!track) return
+
+  // Measure only once the track is really laid out. On a first visit the page mounts while it is still
+  // hidden behind the boot screen (display: none), where every width reads 0 and the loop would never run.
+  // The observer fires again when the page appears (and on later resizes), so the speed is always right.
+  marqueeObserver = new ResizeObserver(() =>
+  {
+    const groupWidth = track.firstElementChild.offsetWidth
+    if (!groupWidth) return
+    const duration = groupWidth / MARQUEE_SPEED
+
+    if (marquee) marquee.duration(duration)
+    // the track holds two equal groups, so sliding it by -50% moves exactly one group: a seamless loop
+    else marquee = gsap.to(track, { xPercent: -50, ease: 'none', duration, repeat: -1 })
   })
+  marqueeObserver.observe(track)
 })
 
-// 0 = stopped, 1 = normal speed; eased so the row glides to a halt instead of jumping
-function setMarqueeSpeed(speed)
+// 0 = stopped, 1 = normal speed; eased so the row glides to a halt instead of jumping.
+// Touch is ignored: a tap counts as "hover" on phones and would freeze the row until the next tap elsewhere.
+function setMarqueeSpeed(event, speed)
 {
-  if (marquee) gsap.to(marquee, { timeScale: speed, duration: 0.4, ease: 'power2.out', overwrite: true })
+  if (event.pointerType === 'touch' || !marquee) return
+  gsap.to(marquee, { timeScale: speed, duration: 0.4, ease: 'power2.out', overwrite: true })
 }
 
-onBeforeUnmount(() => marquee?.kill())
+onBeforeUnmount(() =>
+{
+  marqueeObserver?.disconnect()
+  marquee?.kill()
+})
 
 /* ── projects ── */
 const projects = [
