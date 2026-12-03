@@ -2,16 +2,6 @@
   <div id="top">
     <!-- ══════════ HERO ══════════ -->
     <section class="hero-wrap">
-      <div class="float-bg" aria-hidden="true">
-        <img v-for="(f, i) in floatIcons" :key="i" :src="f.icon" :alt="''" class="float-icon" :style="{
-          top: f.top,
-          left: f.left,
-          width: f.size,
-          height: f.size,
-          animationDuration: f.duration,
-          animationDelay: f.delay,
-        }" />
-      </div>
       <div class="glow" aria-hidden="true" />
       <div class="page hero-grid">
         <div class="hero-left">
@@ -132,13 +122,29 @@
         </div>
       </div>
 
-      <div class="card c4">
+      <!-- hovering the box eases the row to a stop; leaving starts it again -->
+      <div class="card c4" v-motion :initial="{ opacity: 0, y: 20 }"
+        :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 450 } }" @mouseenter="setMarqueeSpeed(0)"
+        @mouseleave="setMarqueeSpeed(1)">
         <div class="label">{{ $t('stack.label') }}</div>
-        <div class="stackgrid">
-          <div v-for="(t, i) in techStack" :key="t.name" class="chip" v-motion :initial="{ opacity: 0, y: 14 }"
-            :visibleOnce="{ opacity: 1, y: 0, transition: { duration: 350, delay: i * 30 } }">
-            <img :src="t.icon" :alt="t.name" loading="lazy" />
+
+        <!-- reduced motion: a plain grid instead of the moving row -->
+        <div v-if="reduceMotion" class="stackgrid">
+          <div v-for="t in techStack" :key="t.name" class="chip">
+            <img :src="t.icon" :alt="t.name" />
             <span>{{ t.name }}</span>
+          </div>
+        </div>
+
+        <div v-else class="marquee">
+          <!-- two identical groups: the track slides left by exactly one group, then loops seamlessly -->
+          <div ref="marqueeTrack" class="marquee-track">
+            <div v-for="copy in 2" :key="copy" class="marquee-group" :aria-hidden="copy === 2 ? 'true' : undefined">
+              <div v-for="t in techStack" :key="t.name" class="chip">
+                <img :src="t.icon" :alt="copy === 1 ? t.name : ''" />
+                <span>{{ t.name }}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -243,9 +249,11 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { gsap } from 'gsap'
 import photo from '../assets/images/photo.png'
+import { techStack } from '../techStack.js'
 import
 {
   FolderGit2,
@@ -319,34 +327,32 @@ const workItems = [
   },
 ]
 
-/* ── stack ── */
-const D = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/'
-const techStack = [
-  { name: 'Vue.js', icon: D + 'vuejs/vuejs-original.svg' },
-  { name: 'React', icon: D + 'react/react-original.svg' },
-  { name: 'Laravel', icon: D + 'laravel/laravel-original.svg' },
-  { name: 'Tailwind', icon: D + 'tailwindcss/tailwindcss-original.svg' },
-  { name: 'JavaScript', icon: D + 'javascript/javascript-original.svg' },
-  { name: 'Node.js', icon: D + 'nodejs/nodejs-original.svg' },
-  { name: 'PHP', icon: D + 'php/php-original.svg' },
-  { name: 'MySQL', icon: D + 'mysql/mysql-original.svg' },
-  { name: 'WordPress', icon: D + 'wordpress/wordpress-plain.svg' },
-  { name: 'Python', icon: D + 'python/python-original.svg' },
-  { name: 'Git', icon: D + 'git/git-original.svg' },
-]
+/* ── stack marquee ── */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const MARQUEE_SPEED = 40 // px per second
+const marqueeTrack = ref(null)
+let marquee = null
 
-/* ── hero floating background icons ── */
-const floatIcons = [
-  { icon: D + 'tailwindcss/tailwindcss-original.svg', top: '2%', left: '26%', size: '38px', duration: '9s', delay: '0s' },
-  { icon: D + 'react/react-original.svg', top: '34%', left: '3%', size: '48px', duration: '11s', delay: '.6s' },
-  { icon: D + 'wordpress/wordpress-plain.svg', top: '4%', left: '85%', size: '42px', duration: '10s', delay: '1.2s' },
-  { icon: D + 'nodejs/nodejs-original.svg', top: '58%', left: '92%', size: '44px', duration: '8.5s', delay: '.3s' },
-  { icon: D + 'php/php-original.svg', top: '20%', left: '49%', size: '34px', duration: '10.5s', delay: '1.8s' },
-  { icon: D + 'javascript/javascript-original.svg', top: '52%', left: '54%', size: '36px', duration: '9.5s', delay: '.9s' },
-  { icon: D + 'laravel/laravel-original.svg', top: '78%', left: '10%', size: '32px', duration: '11.5s', delay: '1.5s' },
-  { icon: D + 'git/git-original.svg', top: '82%', left: '62%', size: '30px', duration: '9s', delay: '2.1s' },
-  { icon: D + 'vuejs/vuejs-original.svg', top: '10%', left: '68%', size: '30px', duration: '10s', delay: '.4s' },
-]
+onMounted(() =>
+{
+  if (!marqueeTrack.value) return
+  // the track holds two equal groups, so sliding it by -50% moves exactly one group: a seamless loop
+  const groupWidth = marqueeTrack.value.firstElementChild.offsetWidth
+  marquee = gsap.to(marqueeTrack.value, {
+    xPercent: -50,
+    ease: 'none',
+    duration: groupWidth / MARQUEE_SPEED,
+    repeat: -1,
+  })
+})
+
+// 0 = stopped, 1 = normal speed; eased so the row glides to a halt instead of jumping
+function setMarqueeSpeed(speed)
+{
+  if (marquee) gsap.to(marquee, { timeScale: speed, duration: 0.4, ease: 'power2.out', overwrite: true })
+}
+
+onBeforeUnmount(() => marquee?.kill())
 
 /* ── projects ── */
 const projects = [
@@ -475,40 +481,6 @@ const contactLinks = [
   border-radius: 50%;
   background: radial-gradient(circle, rgba(0, 255, 136, 0.045), transparent 62%);
   pointer-events: none;
-}
-
-.float-bg {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.float-icon {
-  position: absolute;
-  opacity: 0.1;
-  filter: grayscale(1) brightness(1.8);
-  animation-name: float-drift;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-@keyframes float-drift {
-  0% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-
-  100% {
-    transform: translate(14px, -20px) rotate(10deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .float-icon {
-    animation: none;
-  }
 }
 
 .hero-grid {
@@ -827,11 +799,39 @@ const contactLinks = [
 }
 
 /* ── stack ── */
+/* reduced-motion fallback */
 .stackgrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: 10px;
   margin-top: 20px;
+}
+
+.marquee {
+  margin-top: 16px;
+  /* room for the 3px hover lift, which overflow: hidden would otherwise clip */
+  padding-block: 4px;
+  overflow: hidden;
+  /* chips fade in and out at the edges instead of being cut off */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* padding = gap, so both groups are exactly the same width and the loop has no seam */
+.marquee-group {
+  display: flex;
+  gap: 10px;
+  padding-right: 10px;
+}
+
+.marquee .chip {
+  flex: 0 0 104px;
 }
 
 .chip {
@@ -1266,13 +1266,6 @@ const contactLinks = [
     justify-content: center;
     font-size: 13px;
     overflow-wrap: anywhere;
-  }
-}
-
-/* fewer floating icons on narrow screens so they don't crowd the text */
-@media (max-width: 640px) {
-  .float-icon:nth-child(odd) {
-    display: none;
   }
 }
 </style>
